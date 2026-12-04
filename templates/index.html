@@ -1,11 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flask Introduction</title>
 </head>
+
 <body>
     <h1>Welcome to Flask Learnig</h1>
+    <h2>Your Name : {{name}}</h2>
+    <h2>Your Course : </h2>
+    <ul>
+        {% for course in courses %}
+        <li>{{course}}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+    <ul>
+        {% for key, value in student.items() %}
+        <h2>{{key}} : {{value}}</h2>
+        {% endfor %}
+    </ul>
+
+    <h3>Your Age : {{age}}</h3>
 </body>
+
 </html>

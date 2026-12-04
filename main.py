@@ -9,7 +9,15 @@ app = Flask(__name__)
 # Jinja2
 @app.route("/")
 def home():
-    return render_template("index.html")
+    name = "Mohammed Saquib"
+    courses = ["Python", "Flask", "DSA"]
+    age = 21
+    student = {
+        "city" : "Bangalore",
+        "course" : "MCA",
+        "Sem" : 1
+    }
+    return render_template("index.html", name=name, courses=courses, age = age, student = student)
 
 
 @app.route("/about")
@@ -30,6 +38,17 @@ def studentId(id) :
 def search() :
     name = request.args.get("name")
     return f"Hello , {name}"
+
+
+@app.route("/login")
+def login():
+    is_logged_in = True
+    name = "Saquib"
+    marks = 50
+    return render_template("login.html", loggedin=is_logged_in, name= name, marks=marks)
+
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)
